@@ -97,7 +97,7 @@
   });
 </script>
 
-<div class="tooltip {direction}" {...tooltipStyles}>
+<div class="popover {direction}" {...tooltipStyles}>
   <div class="triangle" {...triangleStyles} />
   <div class="inner" bind:this={tooltipRef}>
     <div class="rounded overflow-hidden shadow">
@@ -107,7 +107,7 @@
 </div>
 
 <style>
-  .tooltip {
+  .popover {
     position: absolute;
     transition: opacity 0.15s ease;
   }

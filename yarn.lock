@@ -15,6 +15,11 @@
     "@jridgewell/gen-mapping" "^0.3.5"
     "@jridgewell/trace-mapping" "^0.3.24"
 
+"@ape-egg/stylechea-t@^1.0.2":
+  version "1.0.2"
+  resolved "https://registry.yarnpkg.com/@ape-egg/stylechea-t/-/stylechea-t-1.0.2.tgz#d8b07dfb006a7b191764287af1596b85edc49a6e"
+  integrity sha512-QEIA3GXdAFidyb7XBxHvvdhr0/hPVZTxO8GhsBIPEVxJD2+0/s5D1T15rV6XH1d2QhI9Sretzr5UL+DJKEEfJg==
+
 "@esbuild/aix-ppc64@0.21.5":
   version "0.21.5"
   resolved "https://registry.yarnpkg.com/@esbuild/aix-ppc64/-/aix-ppc64-0.21.5.tgz#c7184a326533fcdf1b8ee0733e21c713b975575f"

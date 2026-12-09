@@ -1,4 +1,5 @@
-@import 'tailwindcss/base';
+@layer preflight, context, elements, modifiers;
+
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
 @import 'https://row.column.center/row-column-center.css';
@@ -6,7 +7,15 @@
 @import 'https://row.column.center/r-c-c.css';
 /* @import '../static/crow-element.css';
 @import '../static/crow.css'; */
-@import '../static/stylecheat.css';
+@import '@ape-egg/stylechea-t';
+
+@layer preflight {
+  @tailwind base;
+}
+
+[stylecheat] {
+  --primary: rgb(37 99 235);
+}
 
 body {
   overflow-y: scroll;
