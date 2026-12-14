@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Crow</title>
+    <link rel="icon" href="/favicon.png" />
+    <link rel="stylesheet" href="/node_modules/@ape-egg/vibe/vibe.css" />
+    <link rel="stylesheet" href="/node_modules/@ape-egg/codie/codie.css" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script type="module">
+      import '/js/site.js';
+    </script>
+  </head>
+
+  <body stylecheat vibe-fouc>
+    <component src="/components/Header.html"></component>
+
+    <site-page>
+      <container>
+        <crow up g-12 px-6 py-16 sm:vertical>
+          <crow vertical left up f-1>
+            <accordion open="@[!demo.tutorial]">
+              <accordion-content>
+                <crow vertical left g-6 p-1>
+                  <h1>A CSS layout solution, <span text-primary>for your entire app</span></h1>
+                  <p lead>
+                    Crow is an idiomatic way of building websites. It gets rid of a bunch of nonsense and gets straight to
+                    the point.
+                  </p>
+                  <crow g-3>
+                    <a href="/crow.css" target="_blank" class="button" primary><icon download></icon>Download CSS</a>
+                    <button secondary onclick="$.demo.tutorial = true">Interactive tutorial</button>
+                  </crow>
+                </crow>
+              </accordion-content>
+            </accordion>
+
+            <accordion open="@[demo.tutorial]">
+              <accordion-content>
+                <crow vertical left g-8 p-1>
+                  <crow left up g-12>
+                    <crow vertical left up g-1>
+                      <h6 mb-2>Settings &lt;crow&gt;</h6>
+                      <label><input type="checkbox" checked="@[demo.crow.up]" onchange="toggleCrow('up', this.checked)" /> Up</label>
+                      <label><input type="checkbox" checked="@[demo.crow.right]" onchange="toggleCrow('right', this.checked)" /> Right</label>
+                      <label><input type="checkbox" checked="@[demo.crow.down]" onchange="toggleCrow('down', this.checked)" /> Down</label>
+                      <label><input type="checkbox" checked="@[demo.crow.left]" onchange="toggleCrow('left', this.checked)" /> Left</label>
+                      <label><input type="checkbox" checked="@[demo.crow.vertical]" onchange="toggleCrow('vertical', this.checked)" /> Vertical</label>
+                    </crow>
+                    <crow vertical left up g-1>
+                      <h6 mb-2>Other settings</h6>
+                      <label><input type="checkbox" role="switch" checked="@[demo.square]" onchange="$.demo.square = this.checked" /> Square wrapper</label>
+                      <label><input type="checkbox" role="switch" checked="@[demo.classBased]" onchange="toggleClassBased(this.checked)" /> Class based</label>
+                    </crow>
+                  </crow>
+                  <hr />
+                  <crow justify-between w-full sm:vertical>
+                    <button tertiary onclick="$.demo.tutorial = false"><icon chevron-left></icon>Back</button>
+                    <crow right g-1>
+                      <span text-muted px-2>Learn more</span>
+                      <a href="/philosophies" class="button" tertiary>Philosophies</a>
+                      <a href="/examples" class="button" tertiary>Examples</a>
+                    </crow>
+                  </crow>
+                </crow>
+              </accordion-content>
+            </accordion>
+          </crow>
+
+          <card w-72 f-0 g-4>
+            <demo-stage preview square="@[demo.square]">
+              <!-- if demo.classBased -->
+              <div class="@[demo.classes]">
+                <div>1</div>
+                <div>2</div>
+                <div>3</div>
+              </div>
+              <!-- else -->
+              <crow up="@[demo.crow.up]" right="@[demo.crow.right]" down="@[demo.crow.down]" left="@[demo.crow.left]" vertical="@[demo.crow.vertical]">
+                <div>1</div>
+                <div>2</div>
+                <div>3</div>
+              </crow>
+              <!-- /if -->
+            </demo-stage>
+            <codie dehydrate dark><pre class="codie-layer">@[$.unsafe(highlight(demo.code, 'html'))]</pre></codie>
+          </card>
+        </crow>
+      </container>
+    </site-page>
+  </body>
+</html>
