@@ -1,12 +1,27 @@
 @import url('/node_modules/@ape-egg/stylechea-t/dist/stylecheat.css');
 
-header {
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+header,
+footer {
   position: sticky;
-  top: 0;
   z-index: 1;
   background: oklch(from var(--background) l c h / 0.85);
   backdrop-filter: blur(8px);
+}
+
+header {
+  top: 0;
   box-shadow: inset 0 -1px var(--border);
+}
+
+footer {
+  bottom: 0;
+  box-shadow: inset 0 1px var(--border);
 }
 
 a[logo] {
@@ -47,4 +62,12 @@ demo-stage[preview] > * > div {
 
 card ul {
   list-style: none;
+}
+
+site-page p {
+  max-width: var(--measure);
+}
+
+site-page :is(h1, h2, p[lead]) {
+  text-align: center;
 }

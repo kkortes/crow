@@ -16,13 +16,13 @@
   <body stylecheat vibe-fouc>
     <component src="/components/Header.html"></component>
 
-    <site-page>
+    <site-page flex f-1>
       <container>
-        <crow up g-12 px-6 py-16 sm:vertical>
-          <crow vertical left up f-1>
+        <crow f-1 g-12 px-6 py-16 sm:vertical>
+          <crow vertical w-full max-w-160>
             <accordion open="@[!demo.tutorial]">
               <accordion-content>
-                <crow vertical left g-6 p-1>
+                <crow vertical g-6 p-1>
                   <h1>A CSS layout solution, <span text-primary>for your entire app</span></h1>
                   <p lead>
                     Crow is an idiomatic way of building websites. It gets rid of a bunch of nonsense and gets straight to
@@ -38,30 +38,19 @@
 
             <accordion open="@[demo.tutorial]">
               <accordion-content>
-                <crow vertical left g-8 p-1>
-                  <crow left up g-12>
-                    <crow vertical left up g-1>
-                      <h6 mb-2>Settings &lt;crow&gt;</h6>
-                      <label><input type="checkbox" checked="@[demo.crow.up]" onchange="toggleCrow('up', this.checked)" /> Up</label>
-                      <label><input type="checkbox" checked="@[demo.crow.right]" onchange="toggleCrow('right', this.checked)" /> Right</label>
-                      <label><input type="checkbox" checked="@[demo.crow.down]" onchange="toggleCrow('down', this.checked)" /> Down</label>
-                      <label><input type="checkbox" checked="@[demo.crow.left]" onchange="toggleCrow('left', this.checked)" /> Left</label>
-                      <label><input type="checkbox" checked="@[demo.crow.vertical]" onchange="toggleCrow('vertical', this.checked)" /> Vertical</label>
-                    </crow>
-                    <crow vertical left up g-1>
-                      <h6 mb-2>Other settings</h6>
-                      <label><input type="checkbox" role="switch" checked="@[demo.square]" onchange="$.demo.square = this.checked" /> Square wrapper</label>
-                      <label><input type="checkbox" role="switch" checked="@[demo.classBased]" onchange="toggleClassBased(this.checked)" /> Class based</label>
-                    </crow>
+                <crow up g-12 p-1>
+                  <crow vertical left up g-1>
+                    <h6 mb-2>Settings &lt;crow&gt;</h6>
+                    <label><input type="checkbox" checked="@[demo.crow.up]" onchange="toggleCrow('up', this.checked)" /> Up</label>
+                    <label><input type="checkbox" checked="@[demo.crow.right]" onchange="toggleCrow('right', this.checked)" /> Right</label>
+                    <label><input type="checkbox" checked="@[demo.crow.down]" onchange="toggleCrow('down', this.checked)" /> Down</label>
+                    <label><input type="checkbox" checked="@[demo.crow.left]" onchange="toggleCrow('left', this.checked)" /> Left</label>
+                    <label><input type="checkbox" checked="@[demo.crow.vertical]" onchange="toggleCrow('vertical', this.checked)" /> Vertical</label>
                   </crow>
-                  <hr />
-                  <crow justify-between w-full sm:vertical>
-                    <button tertiary onclick="$.demo.tutorial = false"><icon chevron-left></icon>Back</button>
-                    <crow right g-1>
-                      <span text-muted px-2>Learn more</span>
-                      <a href="/philosophies" class="button" tertiary>Philosophies</a>
-                      <a href="/examples" class="button" tertiary>Examples</a>
-                    </crow>
+                  <crow vertical left up g-1>
+                    <h6 mb-2>Other settings</h6>
+                    <label><input type="checkbox" role="switch" checked="@[demo.square]" onchange="$.demo.square = this.checked" /> Square wrapper</label>
+                    <label><input type="checkbox" role="switch" checked="@[demo.classBased]" onchange="toggleClassBased(this.checked)" /> Class based</label>
                   </crow>
                 </crow>
               </accordion-content>
@@ -84,10 +73,27 @@
               </crow>
               <!-- /if -->
             </demo-stage>
-            <codie dehydrate dark><pre class="codie-layer">@[$.unsafe(highlight(demo.code, 'html'))]</pre></codie>
+            <codie dehydrate dark><div class="codie-layer">@[$.unsafe(highlight(demo.code, 'html'))]</div></codie>
           </card>
         </crow>
       </container>
     </site-page>
+
+    <footer>
+      <accordion open="@[demo.tutorial]">
+        <accordion-content>
+          <container>
+            <crow justify-between px-6 py-3>
+              <button tertiary onclick="$.demo.tutorial = false"><icon chevron-left></icon>Back</button>
+              <crow right g-1>
+                <span text-muted px-2 sm:hide>Learn more</span>
+                <a href="/philosophies" class="button" tertiary>Philosophies</a>
+                <a href="/examples" class="button" tertiary>Examples</a>
+              </crow>
+            </crow>
+          </container>
+        </accordion-content>
+      </accordion>
+    </footer>
   </body>
 </html>
