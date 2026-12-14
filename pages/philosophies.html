@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Philosophies · Crow</title>
+    <link rel="icon" href="/favicon.png" />
+    <link rel="stylesheet" href="/node_modules/@ape-egg/vibe/vibe.css" />
+    <link rel="stylesheet" href="/node_modules/@ape-egg/codie/codie.css" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script type="module">
+      import '/js/site.js';
+    </script>
+  </head>
+
+  <body stylecheat vibe-fouc>
+    <component src="/components/Header.html"></component>
+
+    <site-page>
+      <container>
+        <crow vertical g-12 px-6 py-16>
+          <h1>Philosophies</h1>
+
+          <crow vertical g-6 w-full>
+            <h2>Everything is a list</h2>
+            <p>Let's look at these areas of facebook.com:</p>
+            <card w-full><img src="/img/facebook-layout-4.png" alt="" /></card>
+            <p>There are thousands of ways we could go about creating these. But if you think about it, <strong>everything is a list</strong>:</p>
+
+            <crow up g-6 w-full sm:vertical>
+              <card f-1 g-4>
+                <demo-stage>
+                  <crow vertical left g-2>
+                    <crow g-1><circle bg-slate w-6></circle>Josephine</crow>
+                    <crow g-1><div bg-slate w-6 h-6></div>Watch</crow>
+                    <crow g-1><div bg-slate w-6 h-6></div>Events</crow>
+                  </crow>
+                </demo-stage>
+                <template codie dark highlight-html>
+                  <crow vertical left>
+                    <crow>
+                      <svg />
+                      Josephine
+                    </crow>
+                    <crow>
+                      <svg />
+                      Watch
+                    </crow>
+                    <crow>
+                      <svg />
+                      Events
+                    </crow>
+                  </crow>
+                </template>
+              </card>
+              <card f-1 g-4>
+                <demo-stage>
+                  <crow left g-1>
+                    <circle bg-slate w-6></circle>
+                    Josephine
+                    <circle bg-slate w-6></circle>
+                    <circle bg-slate w-6></circle>
+                    <circle bg-slate w-6></circle>
+                    <circle bg-slate w-6></circle>
+                  </crow>
+                </demo-stage>
+                <template codie dark highlight-html>
+                  <crow left>
+                    <svg />
+                    Josephine
+                    <svg />
+                    <svg />
+                    <svg />
+                    <svg />
+                  </crow>
+                </template>
+              </card>
+            </crow>
+
+            <p>If that's not considered clean &amp; semantic code, I don't know what is.</p>
+          </crow>
+
+          <hr />
+
+          <crow vertical g-6 w-full>
+            <h2>Isolation of concern</h2>
+            <p>All to often I see something like this:</p>
+            <crow up g-4 w-full sm:vertical>
+              <template codie dark highlight-html f-1>
+                <div class="menu">
+                  <div class="headline">Dishes</div>
+                  <ul class="list">
+                    <li><a>Meatballs</a></li>
+                    <li><a>Pad thai</a></li>
+                    <li><a>Carbonara</a></li>
+                  </ul>
+                </div>
+
+                <style>
+                  .menu {
+                    background: lightgray;
+                    padding: 16px;
+                  }
+                  .headline {
+                    margin-bottom: 16px;
+                  }
+                  .list > li {
+                    margin-bottom: 8px;
+                  }
+                </style>
+              </template>
+              <icon chevron-right text-muted mt-4 sm:hide></icon>
+              <card f-0>
+                <h5 mb-4>Dishes</h5>
+                <ul p-0>
+                  <li mb-2><a primary>Meatballs</a></li>
+                  <li mb-2><a primary>Pad thai</a></li>
+                  <li mb-2><a primary>Carbonara</a></li>
+                </ul>
+              </card>
+            </crow>
+
+            <p>
+              Notice the extra <strong>8px</strong> margin at the bottom. This is a very common issue and almost every
+              website have a few of these.
+            </p>
+            <p>
+              In some cases, for example when listing elements horizontally, you can get away with it - because it's not
+              noticeable:
+            </p>
+            <crow up g-4 w-full sm:vertical>
+              <template codie dark highlight-html f-1>
+                <div class="breadcrumb">
+                  <div>User</div>
+                  <div>/</div>
+                  <div>Details</div>
+                  <div>/</div>
+                  <div>Edit</div>
+                </div>
+
+                <style>
+                  .breadcrumb {
+                    background: lightgray;
+                    padding: 16px;
+                  }
+                  .breadcrumb > div {
+                    margin-right: 8px;
+                  }
+                </style>
+              </template>
+              <icon chevron-right text-muted mt-4 sm:hide></icon>
+              <crow vertical left g-4 f-0>
+                <card>
+                  <crow left stretch>
+                    <div mr-2>User</div>
+                    <div mr-2>/</div>
+                    <div mr-2>Details</div>
+                    <div mr-2>/</div>
+                    <div mr-2>Edit</div>
+                  </crow>
+                </card>
+                <card>
+                  <crow left stretch>
+                    <div mr-2>User</div>
+                    <div mr-2>/</div>
+                    <div mr-2>Details</div>
+                    <div mr-2>/</div>
+                    <div>Edit</div>
+                    <div w-2 bg-red></div>
+                  </crow>
+                </card>
+              </crow>
+            </crow>
+
+            <p>Luckily if you are using a modern CSS-framework such as Tailwind they do take care of these things for you.</p>
+            <p>
+              However, going back to the first example you would still have the .headline push the list down by 16px by
+              manually applying margin. So even if you are using smart utility classes (such as Tailwind's "space-y-2")
+              you'll still encounter situations where you feel the urge to push elements manually.
+            </p>
+            <p>Working with crow you have nothing of that. Each element "minds its own business", if you will:</p>
+            <crow up g-4 w-full sm:vertical>
+              <template codie dark highlight-html f-1>
+                <div class="menu crow vertical left gap-4">
+                  Dishes
+                  <ul class="crow vertical left gap-2">
+                    <li><a>Meatballs</a></li>
+                    <li><a>Pad thai</a></li>
+                    <li><a>Carbonara</a></li>
+                  </ul>
+                </div>
+
+                <style>
+                  .menu {
+                    background: lightgray;
+                    padding: 16px;
+                  }
+                </style>
+              </template>
+              <icon chevron-right text-muted mt-4 sm:hide></icon>
+              <card f-0>
+                <crow vertical left g-4>
+                  <h5>Dishes</h5>
+                  <crow vertical left g-2>
+                    <a primary>Meatballs</a>
+                    <a primary>Pad thai</a>
+                    <a primary>Carbonara</a>
+                  </crow>
+                </crow>
+              </card>
+            </crow>
+            <p>Working this way we get more predictable results &amp; elements/components that will work in isolation.</p>
+          </crow>
+        </crow>
+      </container>
+    </site-page>
+  </body>
+</html>

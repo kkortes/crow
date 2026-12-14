@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Examples · Crow</title>
+    <link rel="icon" href="/favicon.png" />
+    <link rel="stylesheet" href="/node_modules/@ape-egg/vibe/vibe.css" />
+    <link rel="stylesheet" href="/node_modules/@ape-egg/codie/codie.css" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script type="module">
+      import '/js/site.js';
+    </script>
+  </head>
+
+  <body stylecheat vibe-fouc>
+    <component src="/components/Header.html"></component>
+
+    <site-page>
+      <container>
+        <crow vertical g-12 px-6 py-16>
+          <crow vertical g-4>
+            <h1>Examples</h1>
+            <p lead>
+              Here are a few examples on how you could utilize &lt;crow&gt;. Embrace the idea of "everything is a
+              list".<br />
+              I left out styling from the code on purpose to reduce noise.
+            </p>
+          </crow>
+
+          <crow wrap up g-6 w-full>
+            <card w-96 max-w-full g-4>
+              <h6>1. Breadcrumb</h6>
+              <demo-stage>
+                <crow g-2>
+                  <span>User</span>
+                  /
+                  <span>Details</span>
+                  /
+                  <span>Edit</span>
+                </crow>
+              </demo-stage>
+              <template codie dark highlight-html>
+                <crow class="gap-2">
+                  <div>User</div>
+                  /
+                  <div>Details</div>
+                  /
+                  <div>Edit</div>
+                </crow>
+              </template>
+            </card>
+
+            <card w-96 max-w-full g-4>
+              <h6>2. Icon + text</h6>
+              <demo-stage>
+                <crow g-2 lg><icon steam></icon>Steam</crow>
+              </demo-stage>
+              <template codie dark highlight-html>
+                <crow class="gap-2">
+                  <svg />
+                  Steam
+                </crow>
+              </template>
+            </card>
+
+            <card w-96 max-w-full g-4>
+              <h6>3. Link list</h6>
+              <demo-stage>
+                <crow vertical left w-full>
+                  <a href="/" class="button" tertiary w-full>Home</a>
+                  <a href="/philosophies" class="button" tertiary w-full>Philosophies</a>
+                  <a href="/examples" class="button" tertiary w-full>Examples</a>
+                </crow>
+              </demo-stage>
+              <template codie dark highlight-html>
+                <crow vertical left>
+                  <a href="/">Home</a>
+                  <a href="/">Philosophies</a>
+                  <a href="/">Examples</a>
+                </crow>
+              </template>
+            </card>
+
+            <card w-96 max-w-full g-4>
+              <h6>4. Search input</h6>
+              <demo-stage>
+                <label w-full><input type="text" placeholder="Type to search..." /></label>
+              </demo-stage>
+              <template codie dark highlight-html>
+                <crow class="gap-3">
+                  <input class="flex-1" />
+                  <svg />
+                </crow>
+              </template>
+            </card>
+
+            <card w-96 max-w-full g-4>
+              <h6>5. Spinner</h6>
+              <demo-stage>
+                <crow lg><icon spinner animate-spin></icon></crow>
+              </demo-stage>
+              <template codie dark highlight-html>
+                <crow>
+                  <svg class="animate-spin" />
+                </crow>
+              </template>
+            </card>
+
+            <card w-96 max-w-full g-4>
+              <h6>6. User details</h6>
+              <demo-stage>
+                <crow g-3>
+                  <img src="/img/kkortes.jpg" alt="" circle w-12 />
+                  <crow vertical left>
+                    <span>Kim Korte</span>
+                    <span sm text-muted>Developer</span>
+                  </crow>
+                </crow>
+              </demo-stage>
+              <template codie dark highlight-html>
+                <crow class="gap-2">
+                  <div class="circle">
+                    <img />
+                  </div>
+                  <crow vertical left>
+                    <span>Kim Korte</span>
+                    <span>Developer</span>
+                  </crow>
+                </crow>
+              </template>
+            </card>
+
+            <card w-full g-4>
+              <h6>7. Pagination</h6>
+              <demo-stage>
+                <crow g-2 w-full>
+                  <button secondary sm aria-label="Previous"><icon chevron-left></icon></button>
+                  <crow g-1 f-1>
+                    <button tertiary sm active>1</button>
+                    <button tertiary sm>2</button>
+                    <button tertiary sm>...</button>
+                    <button tertiary sm>11</button>
+                    <button tertiary sm>12</button>
+                  </crow>
+                  <button secondary sm aria-label="Next"><icon chevron-right></icon></button>
+                </crow>
+              </demo-stage>
+              <template codie dark highlight-html>
+                <crow>
+                  <button class="crow">
+                    <svg />
+                  </button>
+                  <crow class="flex-1">
+                    <button class="crow"> 1 </button>
+                    <button class="crow"> 2 </button>
+                    <button class="crow"> ... </button>
+                    <button class="crow"> 11 </button>
+                    <button class="crow"> 12 </button>
+                  </crow>
+                  <button class="crow">
+                    <svg />
+                  </button>
+                </crow>
+              </template>
+            </card>
+
+            <card w-full g-4>
+              <h6>8. Table</h6>
+              <demo-stage>
+                <crow vertical left w-full>
+                  <crow left g-2 p-2 w-full text-muted>
+                    <div f-1>Name</div>
+                    <div w-32>Quantity</div>
+                    <div w-32>Created</div>
+                    <div w-32></div>
+                  </crow>
+                  <hr />
+                  <crow left g-2 p-2 w-full>
+                    <div f-1>First item</div>
+                    <div w-32>62</div>
+                    <div w-32>24-11-2023</div>
+                    <crow right w-32><button secondary sm>Download</button></crow>
+                  </crow>
+                  <crow left g-2 p-2 w-full>
+                    <div f-1>Second item</div>
+                    <div w-32>137</div>
+                    <div w-32>11-05-2023</div>
+                    <crow right w-32><button secondary sm>Download</button></crow>
+                  </crow>
+                  <crow left g-2 p-2 w-full>
+                    <div f-1>Third item</div>
+                    <div w-32>631</div>
+                    <div w-32>01-05-2022</div>
+                    <crow right w-32><button secondary sm>Download</button></crow>
+                  </crow>
+                </crow>
+              </demo-stage>
+              <template codie dark highlight-html>
+                <crow vertical left>
+                  <crow left class="gap-2 p-2">
+                    <div class="flex-1">Name</div>
+                    <div class="w-1/5">Quantity</div>
+                    <div class="w-1/5">Created</div>
+                    <div class="w-1/5" />
+                  </crow>
+
+                  <hr />
+
+                  <!-- iterate this -->
+                  <crow left class="gap-2 p-2">
+                    <div class="flex-1">First item</div>
+                    <div class="w-1/5">62</div>
+                    <div class="w-1/5">24-11-2023</div>
+                    <crow class="w-1/5" right>
+                      <button> Download </button>
+                    </crow>
+                  </crow>
+                </crow>
+              </template>
+            </card>
+          </crow>
+        </crow>
+      </container>
+    </site-page>
+  </body>
+</html>
